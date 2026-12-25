@@ -1,53 +1,31 @@
 "use client";
 
-import type { ChangeEventHandler, FocusEventHandler, ReactNode } from "react";
+import { ComponentProps, ReactNode } from "react";
 
-import { AnimatePresence, m } from "motion/react";
-
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { errorFadeVariants } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { FieldProperties } from "@/types/types";
 
-export interface TextFieldProps {
-  label: string;
-  name: string;
-  type?: "text" | "email" | "tel" | "url";
-  placeholder?: string;
-  icon?: ReactNode;
-  value: string;
-  onChange: ChangeEventHandler<HTMLInputElement>;
-  onBlur?: FocusEventHandler<HTMLInputElement>;
-  error?: string;
-  autoComplete?: string;
-  disabled?: boolean;
-  className?: string;
-}
+type InputFieldProperties = FieldProperties &
+  Omit<ComponentProps<"input">, "type"> & { icon?: ReactNode };
 
 export function TextField({
-  label,
-  name,
   type = "text",
   placeholder,
   icon,
-  value,
-  onChange,
-  onBlur,
-  error,
-  autoComplete,
-  disabled,
   className,
-}: TextFieldProps) {
-  const hasError = Boolean(error);
-  const errorId = `${name}-error`;
+  label,
+  field,
+  ...props
+}: InputFieldProperties) {
+  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+  const errorId = `${field.name}-error`;
 
   return (
-    <Field
-      data-invalid={hasError || undefined}
-      className={cn("gap-1.5", className)}
-    >
+    <Field data-invalid={isInvalid} className={cn("gap-1.5", className)}>
       <FieldLabel
-        htmlFor={name}
+        htmlFor={field.name}
         className="text-sm font-medium text-foreground"
       >
         {label}
@@ -63,40 +41,25 @@ export function TextField({
           </span>
         )}
         <Input
-          id={name}
-          name={name}
+          id={field.name}
+          name={field.name}
           type={type}
           placeholder={placeholder}
-          autoComplete={autoComplete}
-          disabled={disabled}
-          value={value}
-          onChange={onChange}
-          onBlur={onBlur}
-          aria-invalid={hasError}
-          aria-describedby={hasError ? errorId : undefined}
+          value={field.state.value}
+          onChange={(e) => field.handleChange(e.target.value)}
+          onBlur={field.handleBlur}
+          aria-invalid={isInvalid}
+          aria-describedby={isInvalid ? errorId : undefined}
           className={cn(
             "h-10 bg-card px-3.5 text-sm dark:bg-card",
             icon && "pl-9",
+            className,
           )}
+          {...props}
         />
       </div>
 
-      <AnimatePresence mode="wait">
-        {error && (
-          <m.p
-            key={error}
-            id={errorId}
-            role="alert"
-            variants={errorFadeVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            className="text-xs font-medium text-destructive"
-          >
-            {error}
-          </m.p>
-        )}
-      </AnimatePresence>
+      {isInvalid && <FieldError errors={field.state.meta.errors} />}
     </Field>
   );
 }

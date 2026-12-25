@@ -1,56 +1,37 @@
 "use client";
 
-import {
-  type ChangeEventHandler,
-  type FocusEventHandler,
-  useState,
-} from "react";
+import { ComponentProps, useState } from "react";
 
 import { Eye, EyeOff } from "lucide-react";
-import { AnimatePresence, m } from "motion/react";
 
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
-import { errorFadeVariants } from "@/lib/motion";
 import { cn } from "@/lib/utils";
+import { FieldProperties } from "@/types/types";
 
-export interface PasswordFieldProps {
-  label: string;
-  name: string;
-  placeholder?: string;
-  value: string;
-  onChange: ChangeEventHandler<HTMLInputElement>;
-  onBlur?: FocusEventHandler<HTMLInputElement>;
-  error?: string;
-  autoComplete?: string;
-  disabled?: boolean;
-  className?: string;
-}
+type PasswordFieldProperties = FieldProperties &
+  Omit<ComponentProps<"input">, "type" | "autoComplete"> & {
+    autoComplete?: "current-password" | "new-password";
+  };
 
 export function PasswordField({
   label,
-  name,
   placeholder,
-  value,
-  onChange,
-  onBlur,
-  error,
-  autoComplete,
-  disabled,
-
   className,
-}: PasswordFieldProps) {
+  field,
+  ...props
+}: PasswordFieldProperties) {
   const [visible, setVisible] = useState(false);
-  const hasError = Boolean(error);
-  const errorId = `${name}-error`;
+  const isInvalid = field.state.meta.isTouched && !field.state.meta.isValid;
+  const errorId = `${field.name}-error`;
 
   return (
     <Field
-      data-invalid={hasError || undefined}
+      data-invalid={isInvalid || undefined}
       className={cn("gap-1.5", className)}
     >
       <FieldLabel
-        htmlFor={name}
+        htmlFor={field.name}
         className="text-sm font-medium text-foreground"
       >
         {label}
@@ -58,22 +39,19 @@ export function PasswordField({
 
       <div className="relative">
         <Input
-          id={name}
-          name={name}
+          id={field.name}
+          name={field.name}
           type={visible ? "text" : "password"}
           placeholder={placeholder}
-          autoComplete={autoComplete}
-          disabled={disabled}
-          value={value}
-          onChange={onChange}
-          onBlur={onBlur}
-          aria-invalid={hasError}
-          aria-describedby={hasError ? errorId : undefined}
+          onChange={(e) => field.handleChange(e.target.value)}
+          onBlur={field.handleBlur}
+          aria-invalid={isInvalid}
+          aria-describedby={isInvalid ? errorId : undefined}
           className={cn(
             "h-10 bg-card pr-10 pl-3.5 text-sm dark:bg-card",
-            hasError &&
-              "border-destructive focus-visible:border-destructive focus-visible:ring-destructive/30",
+            className,
           )}
+          {...props}
         />
         <button
           type="button"
@@ -89,22 +67,7 @@ export function PasswordField({
         </button>
       </div>
 
-      <AnimatePresence mode="wait">
-        {error && (
-          <m.p
-            key={error}
-            id={errorId}
-            role="alert"
-            variants={errorFadeVariants}
-            initial="initial"
-            animate="animate"
-            exit="exit"
-            className="text-xs font-medium text-destructive"
-          >
-            {error}
-          </m.p>
-        )}
-      </AnimatePresence>
+      {isInvalid && <FieldError errors={field.state.meta.errors} />}
     </Field>
   );
 }

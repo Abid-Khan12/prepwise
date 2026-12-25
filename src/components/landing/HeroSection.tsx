@@ -24,11 +24,11 @@ export function HeroSection() {
           Your AI Study Companion
         </Badge>
 
-        <h1 className="max-w-3xl text-4xl leading-tight font-bold tracking-tight text-balance text-foreground sm:text-5xl md:leading-[1.1]">
+        <h1 className="max-w-3xl text-3xl leading-tight font-bold tracking-tight text-balance text-foreground sm:text-5xl md:leading-[1.1]">
           Turn Lecture PDFs Into Exam-Ready Quizzes
         </h1>
 
-        <p className="max-w-2xl text-base leading-relaxed text-pretty text-muted-foreground md:text-lg">
+        <p className="max-w-2xl text-sm leading-relaxed text-pretty text-muted-foreground md:text-lg">
           Upload your notes, slides, or textbooks. Generate quizzes, ask your AI
           tutor, and get answers linked to exact PDF pages.
         </p>

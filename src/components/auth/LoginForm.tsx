@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 
-import { useForm } from "@tanstack/react-form";
+import { useForm } from "@tanstack/react-form-nextjs";
 import { Loader2 } from "lucide-react";
 import { toast } from "sonner";
 
@@ -14,22 +14,6 @@ import { FieldGroup } from "@/components/ui/field";
 import { loginUser } from "@/lib/services/auth";
 import { cn } from "@/lib/utils";
 import { type LoginFormValues, loginSchema } from "@/schema/auth/login";
-
-function getFieldError(errors: ReadonlyArray<unknown>): string | undefined {
-  const first = errors[0];
-  if (typeof first === "string") {
-    return first;
-  }
-  if (
-    first &&
-    typeof first === "object" &&
-    "message" in first &&
-    typeof first.message === "string"
-  ) {
-    return first.message;
-  }
-  return undefined;
-}
 
 const DEFAULT_VALUES: LoginFormValues = {
   email: "",
@@ -45,6 +29,8 @@ export function LoginForm() {
       onChange: loginSchema,
     },
     onSubmit: async ({ value }) => {
+      console.table(value);
+
       const response = await loginUser(value);
       if (response.success) {
         toast.success(response.message);
@@ -78,14 +64,10 @@ export function LoginForm() {
             {(field) => (
               <TextField
                 label="Email Address"
-                name={field.name}
                 type="email"
                 placeholder="you@university.edu"
                 autoComplete="off"
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.value)}
-                error={getFieldError(field.state.meta.errors)}
+                field={field}
               />
             )}
           </form.Field>
@@ -94,27 +76,15 @@ export function LoginForm() {
             {(field) => (
               <PasswordField
                 label="Password"
-                name={field.name}
                 placeholder="Enter your password"
                 autoComplete="current-password"
-                value={field.state.value}
-                onBlur={field.handleBlur}
-                onChange={(event) => field.handleChange(event.target.value)}
-                error={getFieldError(field.state.meta.errors)}
+                field={field}
               />
             )}
           </form.Field>
 
           <form.Field name="rememberMe">
-            {(field) => (
-              <CheckboxField
-                label="Remember Me"
-                name={field.name}
-                checked={field.state.value}
-                onCheckedChange={field.handleChange}
-                error={getFieldError(field.state.meta.errors)}
-              />
-            )}
+            {(field) => <CheckboxField label="Remember Me" field={field} />}
           </form.Field>
 
           <form.Subscribe
