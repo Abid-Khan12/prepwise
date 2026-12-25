@@ -38,6 +38,10 @@ A task is only done when `pnpm lint:fix`, `pnpm typecheck`, and `pnpm build` all
 - `src/lib/services/`: typed service stubs for future backend calls
 - `public/images/`: static images copied/adapted for runtime use
 - `_design/`: Stitch exports. Reference only. **Never import from `_design/`.**
+- `src/types/types.ts`: shared TypeScript interfaces and types
+- `src/schema/`: Zod validation schemas organized by feature (`src/schema/auth/, src/schema/study-set/, src/schema/workspace/`)
+- `src/components/form/`: shared TanStack Form field wrappers (`TextField, PasswordField, RegisterPasswordField, SelectField, CheckboxField`)
+- `src/components/providers/`: client context providers (`MotionProvider, AppStoreProvider`)
 
 ## 5. Design Reference Rules (`_design/`)
 
@@ -48,6 +52,9 @@ A task is only done when `pnpm lint:fix`, `pnpm typecheck`, and `pnpm build` all
 - Login: `_design/prepwise_login/` (light) & `_design/prepwise_login_warm_obsidian/` (dark)
 - Register: `_design/prepwise_register/` (light) & `_design/prepwise_register_warm_obsidian/` (dark)
 - 404: `_design/prepwise_404_not_found/` (light) & `_design/prepwise_404_not_found_warm_obsidian/` (dark)
+- Dashboard: `_design/prepwise_student_dashboard/` (light) & `_design/prepwise_student_dashboard_warm_obsidian/` (dark)
+- Study Sets: `_design/prepwise_study_sets/` (light) & `_design/prepwise_study_sets_warm_obsidian/` (dark)
+- Study Workspace: `_design/prepwise_study_workspace/` (light) & `_design/prepwise_study_workspace_warm_obsidian/` (dark)
 
 Rules:
 

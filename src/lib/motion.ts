@@ -114,3 +114,18 @@ export const errorFadeVariants: Variants = {
     },
   },
 };
+
+export const chartDrawVariants: Variants = {
+  hidden: {
+    pathLength: 0,
+    opacity: 0,
+  },
+  visible: {
+    pathLength: 1,
+    opacity: 1,
+    transition: {
+      pathLength: { duration: 0.9, ease: EASE_EDITORIAL },
+      opacity: { duration: 0.25, ease: EASE_EDITORIAL },
+    },
+  },
+};

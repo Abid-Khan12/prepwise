@@ -15,7 +15,7 @@ export default function LoginPage() {
   return (
     <main className="grid min-h-screen grid-cols-1 bg-background text-foreground lg:grid-cols-2">
       {/* Left Panel: Auth Form */}
-      <section className="flex flex-col justify-between bg-background p-6 sm:p-8 lg:p-10">
+      <section className="flex flex-col justify-between bg-background px-2 py-4 sm:p-8 lg:p-10 lg:py-7">
         <header className="flex items-center justify-between gap-4">
           <Logo href="/" />
           <ThemeToggle />

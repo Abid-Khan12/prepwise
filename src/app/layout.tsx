@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 
+import { AppStoreProvider } from "@/components/providers/AppStoreProvider";
 import { MotionProvider } from "@/components/providers/MotionProvider";
 import { ThemeProvider } from "@/components/shared/ThemeProvider";
 import { Toaster } from "@/components/ui/sonner";
+import { TooltipProvider } from "@/components/ui/tooltip";
 import { cn } from "@/lib/utils";
 
 import "./globals.css";
@@ -33,7 +35,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           enableSystem
           disableTransitionOnChange
         >
-          <MotionProvider>{children}</MotionProvider>
+          <MotionProvider>
+            <AppStoreProvider>
+              <TooltipProvider>{children}</TooltipProvider>
+            </AppStoreProvider>
+          </MotionProvider>
           <Toaster richColors position="bottom-right" />
         </ThemeProvider>
       </body>

@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 
 import { useForm } from "@tanstack/react-form-nextjs";
 import { Loader2 } from "lucide-react";
@@ -9,6 +10,7 @@ import { toast } from "sonner";
 import { CheckboxField } from "@/components/form/CheckboxField";
 import { PasswordField } from "@/components/form/PasswordField";
 import { TextField } from "@/components/form/TextField";
+import { useAppStore } from "@/components/providers/AppStoreProvider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { loginUser } from "@/lib/services/auth";
@@ -22,6 +24,9 @@ const DEFAULT_VALUES: LoginFormValues = {
 };
 
 export function LoginForm() {
+  const router = useRouter();
+  const { loginDemoUser } = useAppStore();
+
   const form = useForm({
     defaultValues: DEFAULT_VALUES,
     validators: {
@@ -29,11 +34,11 @@ export function LoginForm() {
       onChange: loginSchema,
     },
     onSubmit: async ({ value }) => {
-      console.table(value);
-
       const response = await loginUser(value);
       if (response.success) {
+        loginDemoUser(value.email);
         toast.success(response.message);
+        router.push("/dashboard");
       } else {
         toast.error(response.message);
       }

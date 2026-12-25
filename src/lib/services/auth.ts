@@ -7,9 +7,10 @@ export interface LoginPayload {
 }
 
 export interface RegisterPayload {
-  name: string;
+  fullName: string;
   email: string;
   password: string;
+  major: string;
 }
 
 export interface AuthResponse {
@@ -34,13 +35,21 @@ export async function loginUser(payload: LoginPayload): Promise<AuthResponse> {
   };
 }
 
-export async function registerWithEmail(
-  _payload: RegisterPayload,
+export async function registerUser(
+  payload: RegisterPayload,
 ): Promise<AuthResponse> {
   // TODO: connect backend
   await new Promise((resolve) => setTimeout(resolve, 800));
+
+  if (payload.email.toLowerCase().includes("taken")) {
+    return {
+      success: false,
+      message: "This email is already registered. Try signing in instead.",
+    };
+  }
+
   return {
     success: true,
-    message: "Account created successfully.",
+    message: "Account created! Welcome to PrepWise.",
   };
 }

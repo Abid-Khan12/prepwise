@@ -43,6 +43,7 @@ export function PasswordField({
           name={field.name}
           type={visible ? "text" : "password"}
           placeholder={placeholder}
+          value={field.state.value}
           onChange={(e) => field.handleChange(e.target.value)}
           onBlur={field.handleBlur}
           aria-invalid={isInvalid}
