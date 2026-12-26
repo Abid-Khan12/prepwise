@@ -4,19 +4,16 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useForm } from "@tanstack/react-form-nextjs";
-import { Loader2 } from "lucide-react";
+import { Loader } from "lucide-react";
 import { toast } from "sonner";
 
 import { RegisterPasswordField } from "@/components/form/RegisterPasswordField";
-import { SelectField } from "@/components/form/SelectField";
 import { TextField } from "@/components/form/TextField";
-import { useAppStore } from "@/components/providers/AppStoreProvider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { FieldDescription, FieldGroup } from "@/components/ui/field";
-import { registerUser } from "@/lib/services/auth";
+import { signUp } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import {
-  FIELD_OF_STUDY_OPTIONS,
   type RegisterFormValues,
   registerSchema,
 } from "@/schema/auth/register";
@@ -25,12 +22,10 @@ const DEFAULT_VALUES: RegisterFormValues = {
   fullName: "",
   email: "",
   password: "",
-  major: "biology",
 };
 
 export function RegisterForm() {
   const router = useRouter();
-  const { registerDemoUser } = useAppStore();
 
   const form = useForm({
     defaultValues: DEFAULT_VALUES,
@@ -39,17 +34,30 @@ export function RegisterForm() {
       onChange: registerSchema,
     },
     onSubmit: async ({ value }) => {
-      const response = await registerUser(value);
-      if (response.success) {
-        registerDemoUser({
-          name: value.fullName,
-          email: value.email,
-          major: value.major,
+      const { email, fullName, password } = value;
+
+      try {
+        const { error } = await signUp.email({
+          email,
+          name: fullName,
+          password,
         });
-        toast.success(response.message);
-        router.push("/dashboard");
-      } else {
-        toast.error(response.message);
+
+        if (error) {
+          toast.error(
+            error.status === 429
+              ? "Too many attempts. Try again in a moment."
+              : (error.message ?? "Sign up failed. Try again."),
+          );
+          return;
+        }
+
+        toast.success("Account created");
+        router.replace("/dashboard");
+      } catch (error) {
+        console.error(error);
+
+        toast.error("Internal Error");
       }
     },
   });
@@ -105,17 +113,6 @@ export function RegisterForm() {
             )}
           </form.Field>
 
-          <form.Field name="major">
-            {(field) => (
-              <SelectField
-                label="Field of Study"
-                placeholder="Select your field of study"
-                options={FIELD_OF_STUDY_OPTIONS}
-                field={field}
-              />
-            )}
-          </form.Field>
-
           <form.Subscribe
             selector={(state) => ({ isSubmitting: state.isSubmitting })}
           >
@@ -127,7 +124,7 @@ export function RegisterForm() {
                 className="min-h-11 w-full transition-transform active:scale-[0.98]"
               >
                 {isSubmitting && (
-                  <Loader2
+                  <Loader
                     data-icon="inline-start"
                     className="animate-spin"
                     strokeWidth={1.5}

@@ -1,14 +1,5 @@
 import { z } from "zod";
 
-export const FIELD_OF_STUDY_OPTIONS = [
-  { value: "biology", label: "Biology & Pre-Med" },
-  { value: "cs", label: "Computer Science & Engineering" },
-  { value: "economics", label: "Economics & Finance" },
-  { value: "neuroscience", label: "Neuroscience & Psychology" },
-  { value: "law", label: "Law & Political Science" },
-  { value: "humanities", label: "History & Humanities" },
-] as const;
-
 export const registerSchema = z.object({
   fullName: z
     .string()
@@ -18,6 +9,7 @@ export const registerSchema = z.object({
   password: z
     .string()
     .min(8, { error: "Password must be at least 8 characters.", abort: true })
+    .max(128, { error: "Password must be under 128 characters.", abort: true })
     .regex(/[A-Za-z]/, {
       error: "Password must include at least one letter.",
       abort: true,
@@ -26,7 +18,6 @@ export const registerSchema = z.object({
       error: "Password must include at least one number.",
       abort: true,
     }),
-  major: z.string().min(1, "Please select your field of study."),
 });
 
 export type RegisterFormValues = z.infer<typeof registerSchema>;

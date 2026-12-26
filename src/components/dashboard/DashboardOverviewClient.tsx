@@ -41,7 +41,7 @@ export function DashboardOverviewClient() {
   const recentSets = studySets.slice(0, 3);
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6 lg:gap-8">
+    <div className="flex w-full flex-col gap-6 lg:gap-8">
       {/* Top KPI Row */}
       <StaggerGroup className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StaggerItem>
@@ -202,7 +202,7 @@ export function DashboardOverviewClient() {
                     variant="outline"
                     render={<Link href={`/study-sets/${set.id}`} />}
                     nativeButton={false}
-                    className="min-h-10 w-full transition-transform active:scale-[0.98]"
+                    className="w-full transition-transform active:scale-[0.98]"
                   >
                     Open Workspace
                     <ArrowRight

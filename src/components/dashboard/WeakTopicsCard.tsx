@@ -11,7 +11,7 @@ export function WeakTopicsCard() {
   const { weakTopics } = useAppStore();
 
   return (
-    <article className="flex h-full flex-col gap-5 rounded-xl border border-border bg-card p-5 sm:p-6">
+    <article className="flex h-full flex-col gap-5 rounded-xl border border-border bg-card p-5 xl:p-6">
       <div className="flex items-center justify-between gap-3">
         <h2 className="text-lg font-semibold tracking-tight text-card-foreground">
           Weak Topics to Review

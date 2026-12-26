@@ -4,16 +4,15 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 
 import { useForm } from "@tanstack/react-form-nextjs";
-import { Loader2 } from "lucide-react";
+import { Loader } from "lucide-react";
 import { toast } from "sonner";
 
 import { CheckboxField } from "@/components/form/CheckboxField";
 import { PasswordField } from "@/components/form/PasswordField";
 import { TextField } from "@/components/form/TextField";
-import { useAppStore } from "@/components/providers/AppStoreProvider";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
-import { loginUser } from "@/lib/services/auth";
+import { signIn } from "@/lib/auth-client";
 import { cn } from "@/lib/utils";
 import { type LoginFormValues, loginSchema } from "@/schema/auth/login";
 
@@ -25,7 +24,6 @@ const DEFAULT_VALUES: LoginFormValues = {
 
 export function LoginForm() {
   const router = useRouter();
-  const { loginDemoUser } = useAppStore();
 
   const form = useForm({
     defaultValues: DEFAULT_VALUES,
@@ -34,13 +32,30 @@ export function LoginForm() {
       onChange: loginSchema,
     },
     onSubmit: async ({ value }) => {
-      const response = await loginUser(value);
-      if (response.success) {
-        loginDemoUser(value.email);
-        toast.success(response.message);
-        router.push("/dashboard");
-      } else {
-        toast.error(response.message);
+      const { email, password, rememberMe } = value;
+
+      try {
+        const { error } = await signIn.email({
+          email,
+          password,
+          rememberMe,
+        });
+
+        if (error) {
+          toast.error(
+            error.status === 429
+              ? "Too many attempts. Try again in a moment."
+              : (error.message ?? "Login failed. Try again."),
+          );
+          return;
+        }
+
+        toast.success("Logged in successfully");
+        router.replace("/dashboard");
+      } catch (error) {
+        console.error(error);
+
+        toast.error("Internal Error");
       }
     },
   });
@@ -103,7 +118,7 @@ export function LoginForm() {
                 className="min-h-11 w-full transition-transform active:scale-[0.98]"
               >
                 {isSubmitting && (
-                  <Loader2
+                  <Loader
                     data-icon="inline-start"
                     className="animate-spin"
                     strokeWidth={1.5}
