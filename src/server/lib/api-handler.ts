@@ -4,10 +4,12 @@ import { unstable_rethrow } from "next/navigation";
 
 import { UnauthorizedError } from "@/server/lib/session";
 
-export function withErrorHandling(handler: () => Promise<Response>) {
-  return async () => {
+export function withErrorHandling<Args extends unknown[]>(
+  handler: (...args: Args) => Promise<Response>,
+) {
+  return async (...args: Args) => {
     try {
-      return await handler();
+      return await handler(...args);
     } catch (error) {
       unstable_rethrow(error);
 

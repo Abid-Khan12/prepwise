@@ -1,7 +1,9 @@
 import { betterAuth } from "better-auth";
 import { mongodbAdapter } from "better-auth/adapters/mongodb";
 import { nextCookies } from "better-auth/next-js";
+import z from "zod";
 
+import { AVATAR_STYLES } from "@/lib/avatar-options";
 import { env } from "@/server/configs/env";
 import logger from "@/server/configs/logger";
 import { db, mongoClient } from "@/server/db/mongo-client";
@@ -18,6 +20,17 @@ export const auth = betterAuth({
     enabled: true,
     minPasswordLength: 8,
     maxPasswordLength: 128,
+  },
+  user: {
+    additionalFields: {
+      avatarStyle: {
+        type: "string",
+        required: false,
+        defaultValue: "lorelei",
+        input: true,
+        validator: { input: z.enum(AVATAR_STYLES) },
+      },
+    },
   },
   databaseHooks: {
     user: {

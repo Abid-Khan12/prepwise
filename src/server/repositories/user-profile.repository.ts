@@ -25,3 +25,16 @@ export async function findOrCreateForAuthUser({
     .orFail()
     .exec();
 }
+
+export async function updateFieldOfStudy(
+  authUserId: string,
+  fieldOfStudy: string,
+) {
+  return UserProfileModel.findOneAndUpdate(
+    { authUserId },
+    { $set: { fieldOfStudy } },
+    { returnDocument: "after", runValidators: true },
+  )
+    .lean()
+    .exec();
+}

@@ -2,8 +2,7 @@
 
 import { useState } from "react";
 
-import { Bell, Menu, Search } from "lucide-react";
-import { toast } from "sonner";
+import { Menu, Search } from "lucide-react";
 
 import { DashboardSidebar } from "@/components/dashboard/DashboardSidebar";
 import { ThemeToggle } from "@/components/shared/ThemeToggle";
@@ -57,7 +56,7 @@ export function DashboardHeader() {
           </Sheet>
 
           <div className="min-w-0">
-            <h1 className="flex min-w-0 items-center gap-1.5 text-lg font-semibold tracking-tight text-foreground max-sm:hidden">
+            <h1 className="flex min-w-0 gap-1.5 text-lg font-semibold tracking-tight text-foreground max-sm:hidden">
               <span className="shrink-0">Good evening,</span>
               {isLoading ? (
                 <Skeleton className="h-8 w-20" />
@@ -94,19 +93,6 @@ export function DashboardHeader() {
             className="size-9 text-muted-foreground hover:text-foreground sm:hidden"
           >
             <Search strokeWidth={1.5} aria-hidden="true" />
-          </Button>
-
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            aria-label="Notifications"
-            onClick={() =>
-              toast.info("You're all caught up on your study reminders.")
-            }
-            className="size-9 text-muted-foreground hover:text-foreground"
-          >
-            <Bell strokeWidth={1.5} aria-hidden="true" />
           </Button>
 
           <ThemeToggle className="size-9" />

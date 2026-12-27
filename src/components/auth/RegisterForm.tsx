@@ -121,7 +121,7 @@ export function RegisterForm() {
                 type="submit"
                 size="lg"
                 disabled={isSubmitting}
-                className="min-h-11 w-full transition-transform active:scale-[0.98]"
+                className="w-full transition-transform active:scale-[0.98]"
               >
                 {isSubmitting && (
                   <Loader
@@ -146,6 +146,7 @@ export function RegisterForm() {
             buttonVariants({ variant: "link", size: "sm" }),
             "h-auto px-1 font-medium",
           )}
+          prefetch
         >
           Log In
         </Link>

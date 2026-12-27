@@ -115,7 +115,7 @@ export function LoginForm() {
                 type="submit"
                 size="lg"
                 disabled={isSubmitting}
-                className="min-h-11 w-full transition-transform active:scale-[0.98]"
+                className="w-full transition-transform active:scale-[0.98]"
               >
                 {isSubmitting && (
                   <Loader
@@ -140,6 +140,7 @@ export function LoginForm() {
             buttonVariants({ variant: "link", size: "sm" }),
             "h-auto px-1 font-medium",
           )}
+          prefetch
         >
           Create Free Account
         </Link>

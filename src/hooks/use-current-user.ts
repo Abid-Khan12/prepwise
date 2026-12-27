@@ -3,6 +3,7 @@
 import { useQuery } from "@tanstack/react-query";
 
 import { authClient } from "@/lib/auth-client";
+import { isAvatarStyleName } from "@/lib/avatar-options";
 import { api } from "@/lib/axios-client";
 
 type UserProfile = {
@@ -46,6 +47,9 @@ export function useCurrentUser() {
         name: sessionUser.name,
         email: sessionUser.email,
         major: profile?.fieldOfStudy ?? null,
+        avatarStyle: isAvatarStyleName(sessionUser.avatarStyle)
+          ? sessionUser.avatarStyle
+          : ("lorelei" as const),
         avatarInitials: getInitials(sessionUser.name, sessionUser.email),
       }
     : null;
