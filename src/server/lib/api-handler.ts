@@ -2,6 +2,7 @@ import "server-only";
 
 import { unstable_rethrow } from "next/navigation";
 
+import logger from "@/server/configs/logger";
 import { UnauthorizedError } from "@/server/lib/session";
 
 export function withErrorHandling<Args extends unknown[]>(
@@ -20,7 +21,7 @@ export function withErrorHandling<Args extends unknown[]>(
         );
       }
 
-      console.error("API request failed:", error);
+      logger.error("API request failed:", error);
 
       return Response.json(
         { message: "Something went wrong" },

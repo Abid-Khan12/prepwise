@@ -1,7 +1,6 @@
 "use client";
 
 import { useForm } from "@tanstack/react-form-nextjs";
-import { useQueryClient } from "@tanstack/react-query";
 import { Loader } from "lucide-react";
 import { toast } from "sonner";
 
@@ -10,8 +9,7 @@ import { TextField } from "@/components/form/TextField";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { authClient } from "@/lib/auth-client";
-import { AvatarStyleName } from "@/lib/avatar-options";
-import { api } from "@/lib/axios-client";
+import { AvatarStyleName, getAvatarUrl } from "@/lib/avatar-options";
 import { profileFormSchema } from "@/schema/auth/account";
 
 type ProfileFormProps = {
@@ -44,8 +42,6 @@ export function ProfileForm({
   avatarStyle,
   userId,
 }: ProfileFormProps) {
-  const queryClient = useQueryClient();
-
   const form = useForm({
     defaultValues: { name, fieldOfStudy, avatarStyle },
     validators: { onSubmit: profileFormSchema, onChange: profileFormSchema },
@@ -54,15 +50,14 @@ export function ProfileForm({
         const { error } = await authClient.updateUser({
           name: value.name.trim(),
           avatarStyle: value.avatarStyle,
+          fieldOfStudy: fieldOfStudy,
+          image: getAvatarUrl(value.avatarStyle, userId),
         });
 
         if (error) {
           toast.error(error.message ?? "Couldn't update your account.");
           return;
         }
-
-        await api.patch("/profile", { fieldOfStudy: value.fieldOfStudy });
-        await queryClient.invalidateQueries({ queryKey: ["profile"] });
 
         toast.success("Profile updated");
         onSuccess();

@@ -1,11 +1,14 @@
 import z from "zod";
 
 import { AVATAR_STYLES } from "@/lib/avatar-options";
-import { updateUserProfileSchema } from "@/server/validators/user-profile.validator";
 
 export const profileFormSchema = z.object({
   name: z.string().trim().min(2, "Enter at least 2 characters").max(50),
-  fieldOfStudy: updateUserProfileSchema.shape.fieldOfStudy,
+  fieldOfStudy: z
+    .string({ error: "Field of study is required" })
+    .trim()
+    .min(1, "Field of study is required")
+    .max(100, "Field of study must be 100 characters or less"),
   avatarStyle: z.enum(AVATAR_STYLES),
 });
 

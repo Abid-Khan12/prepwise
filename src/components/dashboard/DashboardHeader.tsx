@@ -38,7 +38,7 @@ export function DashboardHeader() {
                   variant="ghost"
                   size="icon"
                   aria-label="Open workspace navigation"
-                  className="size-10 shrink-0 lg:hidden"
+                  className="lg:hidden"
                 />
               }
             >
@@ -55,8 +55,8 @@ export function DashboardHeader() {
             </SheetContent>
           </Sheet>
 
-          <div className="min-w-0">
-            <h1 className="flex min-w-0 gap-1.5 text-lg font-semibold tracking-tight text-foreground max-sm:hidden">
+          <div className="min-w-0 max-sm:hidden">
+            <h1 className="flex min-w-0 gap-1.5 text-lg font-semibold tracking-tight text-foreground">
               <span className="shrink-0">Good evening,</span>
               {isLoading ? (
                 <Skeleton className="h-8 w-20" />

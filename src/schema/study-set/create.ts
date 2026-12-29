@@ -1,23 +1,21 @@
-import { z } from "zod";
+import z from "zod";
 
-export const SUBJECT_OPTIONS = [
-  { value: "Biology", label: "Biology" },
-  { value: "Chemistry", label: "Chemistry" },
-  { value: "Computer Science", label: "Computer Science" },
-  { value: "Economics", label: "Economics" },
-  { value: "Law", label: "Law & Policy" },
-  { value: "Neuroscience", label: "Neuroscience" },
-  { value: "Mathematics", label: "Mathematics" },
-  { value: "Humanities", label: "History & Humanities" },
-] as const;
-
-export const createStudySetSchema = z.object({
-  title: z.string().trim().min(2, "Title must be at least 2 characters."),
+export const createStudySetSchema = z.strictObject({
+  title: z
+    .string()
+    .trim()
+    .min(1, "Study set title is required")
+    .max(120, "Title cannot exceed 120 characters"),
   courseCode: z
     .string()
     .trim()
-    .min(2, "Course code is required (e.g. BIO-204)."),
-  subject: z.string().min(1, "Please select a subject."),
+    .max(30, "Course code cannot exceed 30 characters")
+    .optional(),
+  subject: z
+    .string()
+    .trim()
+    .min(1, "Subject is required")
+    .max(80, "Subject cannot exceed 80 characters"),
 });
 
-export type CreateStudySetFormValues = z.infer<typeof createStudySetSchema>;
+export type CreateStudySetInput = z.output<typeof createStudySetSchema>;

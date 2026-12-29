@@ -11,15 +11,14 @@ import {
   LayoutDashboard,
   Loader,
   LogOut,
-  Plus,
   Settings,
   UserPen,
 } from "lucide-react";
 import { toast } from "sonner";
 
-import { AppDialog } from "@/components/dashboard/app-dialog";
 import { PasswordForm } from "@/components/dashboard/forms/password-form";
 import { ProfileForm } from "@/components/dashboard/forms/profile-form";
+import { AppDialog } from "@/components/shared/app-dialog";
 import { Logo } from "@/components/shared/Logo";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
@@ -37,6 +36,8 @@ import { useCurrentUser } from "@/hooks/use-current-user";
 import { signOut } from "@/lib/auth-client";
 import { getAvatarUrl } from "@/lib/avatar-options";
 import { cn } from "@/lib/utils";
+
+import { CreateStudySetButton } from "../study-sets/create-study-set-button";
 
 export interface DashboardSidebarProps {
   onNavigate?: () => void;
@@ -61,8 +62,6 @@ export function DashboardSidebar({
   const { user, isLoading, error } = useCurrentUser();
 
   async function handleLogout() {
-    if (isLoggingOut) return;
-
     setIsLoggingOut(true);
 
     try {
@@ -95,23 +94,15 @@ export function DashboardSidebar({
       )}
     >
       {/* Top Brand + New Study Set */}
-      <div className="flex flex-col gap-5 p-4">
+      <div className="flex flex-col gap-5 p-4 pb-2">
         <Logo href="/dashboard" />
 
-        <Button
-          render={<Link href="/dashboard/study-sets" />}
-          nativeButton={false}
-          onClick={onNavigate}
-          className="min-h-10 w-full transition-transform active:scale-[0.98]"
-        >
-          <Plus data-icon="inline-start" strokeWidth={1.5} aria-hidden="true" />
-          New Study Set
-        </Button>
+        <CreateStudySetButton className="w-full" />
       </div>
 
       <nav
         aria-label="Workspace navigation"
-        className="flex flex-1 flex-col gap-1 overflow-y-auto px-3"
+        className="flex flex-1 flex-col gap-2 p-4"
       >
         {NAV_ITEMS.map(({ href, label, icon: Icon }) => {
           const isActive = pathname === href;
@@ -159,7 +150,9 @@ export function DashboardSidebar({
                 >
                   <Avatar className="size-9 border border-border">
                     <AvatarImage
-                      src={getAvatarUrl(user.avatarStyle, user.id)}
+                      src={
+                        user.image ?? getAvatarUrl(user.avatarStyle, user.id)
+                      }
                       alt=""
                     />
 
@@ -189,6 +182,7 @@ export function DashboardSidebar({
                   side="top"
                   align="start"
                   className="lg:w-54"
+                  sideOffset={10}
                 >
                   <DropdownMenuGroup>
                     <DropdownMenuLabel className="flex flex-col gap-1">

@@ -5,9 +5,7 @@ import z from "zod";
 
 import { AVATAR_STYLES } from "@/lib/avatar-options";
 import { env } from "@/server/configs/env";
-import logger from "@/server/configs/logger";
 import { db, mongoClient } from "@/server/db/mongo-client";
-import { ensureProfileForAuthUser } from "@/server/services/profile-provisioning.service";
 
 export const auth = betterAuth({
   appName: "PrepWise",
@@ -30,24 +28,17 @@ export const auth = betterAuth({
         input: true,
         validator: { input: z.enum(AVATAR_STYLES) },
       },
-    },
-  },
-  databaseHooks: {
-    user: {
-      create: {
-        after: async (user) => {
-          try {
-            await ensureProfileForAuthUser({
-              authUserId: user.id,
-              fieldOfStudy: null,
-            });
-          } catch (error) {
-            logger.error("Profile creation failed", user.id, error);
-          }
+      fieldOfStudy: {
+        type: "string",
+        required: false,
+        input: true,
+        validator: {
+          input: z.string().trim().max(100),
         },
       },
     },
   },
+
   session: {
     cookieCache: {
       enabled: true,

@@ -10,7 +10,6 @@ import {
   List,
   MoreHorizontal,
   Pencil,
-  Plus,
   Search,
   Trash2,
 } from "lucide-react";
@@ -18,7 +17,7 @@ import { m } from "motion/react";
 import { toast } from "sonner";
 
 import { useAppStore } from "@/components/providers/AppStoreProvider";
-import { CreateStudySetDialog } from "@/components/study-sets/CreateStudySetDialog";
+import { CreateStudySetButton } from "@/components/study-sets/create-study-set-button";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -85,11 +84,6 @@ export function StudySetsDirectory() {
     return list;
   }, [studySets, query, sortBy]);
 
-  function openCreateDialog() {
-    setEditingSet(null);
-    setDialogOpen(true);
-  }
-
   function openRenameDialog(set: StudySet) {
     setEditingSet(set);
     setDialogOpen(true);
@@ -106,10 +100,10 @@ export function StudySetsDirectory() {
   }
 
   return (
-    <div className="mx-auto flex w-full max-w-7xl flex-col gap-6">
+    <div className="flex w-full flex-col gap-6">
       {/* Top Header */}
       <div className="flex flex-col gap-4 border-b border-border pb-6">
-        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+        <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-start">
           <div>
             <h1 className="text-2xl font-bold tracking-tight text-foreground sm:text-3xl">
               My Study Sets
@@ -118,17 +112,7 @@ export function StudySetsDirectory() {
               Organize your PDFs, AI chats, and quizzes.
             </p>
           </div>
-          <Button
-            onClick={openCreateDialog}
-            className="min-h-10 shrink-0 transition-transform active:scale-[0.98]"
-          >
-            <Plus
-              data-icon="inline-start"
-              strokeWidth={1.5}
-              aria-hidden="true"
-            />
-            Create Study Set
-          </Button>
+          <CreateStudySetButton />
         </div>
 
         {/* Search, Sort & View Controls */}
@@ -146,7 +130,7 @@ export function StudySetsDirectory() {
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search study sets..."
                 aria-label="Search study sets"
-                className="h-10 bg-card pl-9 text-sm dark:bg-card"
+                className="bg-card pl-9 text-sm dark:bg-card"
               />
             </div>
 
@@ -160,7 +144,7 @@ export function StudySetsDirectory() {
             >
               <SelectTrigger
                 aria-label="Sort study sets"
-                className="h-10 w-full bg-card px-3.5 text-sm data-[size=default]:h-10 sm:w-48 dark:bg-card"
+                className="w-full bg-card px-3.5 text-sm sm:w-48 dark:bg-card"
               >
                 <SelectValue />
               </SelectTrigger>
@@ -180,7 +164,7 @@ export function StudySetsDirectory() {
           <div
             role="group"
             aria-label="View layout"
-            className="relative inline-grid w-fit grid-cols-2 rounded-lg border border-border bg-muted p-1"
+            className="relative inline-grid w-fit grid-cols-2 rounded-lg border border-border bg-muted p-1 max-sm:hidden"
           >
             <m.div
               aria-hidden="true"
@@ -244,25 +228,6 @@ export function StudySetsDirectory() {
       ) : viewMode === "grid" ? (
         /* 3-Column Grid View */
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
-          {/* Dashed Create Card */}
-          <button
-            type="button"
-            onClick={openCreateDialog}
-            className="flex min-h-56 flex-col items-center justify-center gap-3 rounded-xl border-2 border-dashed border-border bg-muted/40 p-6 text-center transition-colors hover:bg-accent/60 focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none"
-          >
-            <span className="flex size-11 items-center justify-center rounded-full border border-border bg-card text-foreground">
-              <Plus className="size-5" strokeWidth={1.5} aria-hidden="true" />
-            </span>
-            <div>
-              <p className="text-sm font-semibold text-foreground">
-                New Study Set
-              </p>
-              <p className="mt-0.5 text-xs text-muted-foreground">
-                Upload PDFs and start studying.
-              </p>
-            </div>
-          </button>
-
           {/* Study Set Cards */}
           {filteredSets.map((set) => (
             <article
@@ -417,13 +382,6 @@ export function StudySetsDirectory() {
           ))}
         </div>
       )}
-
-      <CreateStudySetDialog
-        key={editingSet?.id ?? (dialogOpen ? "create-open" : "create-closed")}
-        open={dialogOpen}
-        onOpenChange={setDialogOpen}
-        editingSet={editingSet}
-      />
     </div>
   );
 }

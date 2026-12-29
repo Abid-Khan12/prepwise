@@ -5,7 +5,7 @@ import Image from "next/image";
 
 import { Pencil } from "lucide-react";
 
-import { AppDialog } from "@/components/dashboard/app-dialog";
+import { AppDialog } from "@/components/shared/app-dialog";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
