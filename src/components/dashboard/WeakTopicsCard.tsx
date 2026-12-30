@@ -79,7 +79,7 @@ export function WeakTopicsCard() {
                     variant="outline"
                     size="sm"
                     render={
-                      <Link href={`/study-sets/${item.studySetId}?mode=exam`} />
+                      <Link href={`/dashboard/study-sets/${item.studySetId}?mode=exam`} />
                     }
                     nativeButton={false}
                     className="h-8 text-xs transition-transform active:scale-[0.98]"

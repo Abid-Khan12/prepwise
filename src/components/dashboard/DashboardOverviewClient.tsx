@@ -149,7 +149,7 @@ export function DashboardOverviewClient() {
             Recent Study Sets
           </h2>
           <Link
-            href="/study-sets"
+            href="/dashboard/study-sets"
             className="text-sm font-medium text-primary hover:underline"
           >
             View All
@@ -200,7 +200,7 @@ export function DashboardOverviewClient() {
 
                   <Button
                     variant="outline"
-                    render={<Link href={`/study-sets/${set.id}`} />}
+                    render={<Link href={`/dashboard/study-sets/${set.id}`} />}
                     nativeButton={false}
                     className="w-full transition-transform active:scale-[0.98]"
                   >

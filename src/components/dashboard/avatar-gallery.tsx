@@ -9,7 +9,6 @@ import { AppDialog } from "@/components/shared/app-dialog";
 import { Button } from "@/components/ui/button";
 import { Field, FieldLabel } from "@/components/ui/field";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
-import { ScrollArea } from "@/components/ui/scroll-area";
 import {
   AVATAR_STYLES,
   getAvatarUrl,
@@ -57,7 +56,7 @@ export function AvatarGallery({ seed, field }: AvatarGalleryProps) {
           </Button>
         }
       >
-        <ScrollArea className={"max-h-[85dvh]"}>
+        <div className="max-h-svh">
           <RadioGroup
             aria-label="Avatar style"
             value={selected}
@@ -88,8 +87,11 @@ export function AvatarGallery({ seed, field }: AvatarGalleryProps) {
               </FieldLabel>
             ))}
           </RadioGroup>
-        </ScrollArea>
-        <Button onClick={() => setIsOpen(false)}>Done</Button>
+
+          <Button onClick={() => setIsOpen(false)} className={"mt-4 w-full"}>
+            Done
+          </Button>
+        </div>
       </AppDialog>
     </Field>
   );

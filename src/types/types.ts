@@ -68,17 +68,14 @@ export interface ChatMessage {
   timestamp: string;
 }
 
-export interface StudySet {
+export type StudySet = {
   id: string;
   title: string;
-  courseCode: string;
+  courseCode: string | null;
   subject: string;
   mastery: number;
-  updatedAt: string;
-  sources: PdfSource[];
-  quizzes: QuizRecord[];
-  messages: ChatMessage[];
-}
+  createdAt: string;
+};
 
 export interface WeakTopic {
   id: string;

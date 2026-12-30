@@ -80,7 +80,7 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
                 {searchResults.sets.map((set) => (
                   <Link
                     key={set.id}
-                    href={`/study-sets/${set.id}`}
+                    href={`/dashboard/study-sets/${set.id}`}
                     onClick={() => onOpenChange(false)}
                     className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors hover:bg-accent"
                   >
@@ -108,7 +108,7 @@ export function CommandSearch({ open, onOpenChange }: CommandSearchProps) {
                 {searchResults.quizzes.map((quiz) => (
                   <Link
                     key={quiz.id}
-                    href={`/study-sets/${quiz.studySetId}?mode=exam`}
+                    href={`/dashboard/study-sets/${quiz.studySetId}?mode=exam`}
                     onClick={() => onOpenChange(false)}
                     className="flex items-center justify-between gap-2 rounded-lg px-2.5 py-2 text-sm transition-colors hover:bg-accent"
                   >

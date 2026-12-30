@@ -66,7 +66,10 @@ export function StudyWorkspaceClient({
           This study set may have been deleted or doesn&apos;t exist in your
           workspace.
         </p>
-        <Button render={<Link href="/study-sets" />} nativeButton={false}>
+        <Button
+          render={<Link href="/dashboard/study-sets" />}
+          nativeButton={false}
+        >
           <ArrowLeft
             data-icon="inline-start"
             strokeWidth={1.5}
@@ -158,7 +161,7 @@ export function StudyWorkspaceClient({
       <header className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-border bg-card px-3 sm:px-4">
         <div className="flex min-w-0 items-center gap-3">
           <Link
-            href="/study-sets"
+            href="/dashboard/study-sets"
             className="inline-flex shrink-0 items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
           >
             <ArrowLeft

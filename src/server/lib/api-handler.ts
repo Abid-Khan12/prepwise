@@ -3,6 +3,7 @@ import "server-only";
 import { unstable_rethrow } from "next/navigation";
 
 import logger from "@/server/configs/logger";
+import { NotFoundError } from "@/server/lib/error";
 import { UnauthorizedError } from "@/server/lib/session";
 
 export function withErrorHandling<Args extends unknown[]>(
@@ -19,6 +20,10 @@ export function withErrorHandling<Args extends unknown[]>(
           { message: "Authentication required" },
           { status: 401 },
         );
+      }
+
+      if (error instanceof NotFoundError) {
+        return Response.json({ message: error.message }, { status: 404 });
       }
 
       logger.error("API request failed:", error);

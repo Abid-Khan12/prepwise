@@ -9,7 +9,6 @@ import {
   FolderOpen,
   KeyRound,
   LayoutDashboard,
-  Loader,
   LogOut,
   Settings,
   UserPen,
@@ -20,6 +19,7 @@ import { PasswordForm } from "@/components/dashboard/forms/password-form";
 import { ProfileForm } from "@/components/dashboard/forms/profile-form";
 import { AppDialog } from "@/components/shared/app-dialog";
 import { Logo } from "@/components/shared/Logo";
+import { CreateStudySetButton } from "@/components/study-sets/create-study-set-button";
 import { Avatar, AvatarFallback, AvatarImage } from "@/components/ui/avatar";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,7 +37,7 @@ import { signOut } from "@/lib/auth-client";
 import { getAvatarUrl } from "@/lib/avatar-options";
 import { cn } from "@/lib/utils";
 
-import { CreateStudySetButton } from "../study-sets/create-study-set-button";
+import { ConfirmDialog } from "../shared/confirm-dialog";
 
 export interface DashboardSidebarProps {
   onNavigate?: () => void;
@@ -45,7 +45,7 @@ export interface DashboardSidebarProps {
 }
 
 const NAV_ITEMS = [
-  { href: "/dashboard", label: "Dashboard", icon: LayoutDashboard },
+  { href: "/", label: "Dashboard", icon: LayoutDashboard },
   { href: "/dashboard/study-sets", label: "Study Sets", icon: FolderOpen },
 ];
 
@@ -56,6 +56,7 @@ export function DashboardSidebar({
   const [isProfileOpen, setIsProfileOpen] = useState(false);
   const [isPasswordOpen, setIsPasswordOpen] = useState(false);
   const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [isLogoutOpen, setIsLogoutOpen] = useState(false);
   const queryClient = useQueryClient();
   const pathname = usePathname();
   const router = useRouter();
@@ -215,24 +216,14 @@ export function DashboardSidebar({
                     <DropdownMenuItem
                       variant="destructive"
                       closeOnClick={false}
-                      disabled={isLoggingOut}
-                      onClick={handleLogout}
+                      onClick={() => setIsLogoutOpen(true)}
                     >
-                      {isLoggingOut ? (
-                        <Loader
-                          data-icon="inline-start"
-                          className="animate-spin"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      ) : (
-                        <LogOut
-                          data-icon="inline-start"
-                          strokeWidth={1.5}
-                          aria-hidden="true"
-                        />
-                      )}
-                      {isLoggingOut ? "Logging out..." : "Log out"}
+                      <LogOut
+                        data-icon="inline-start"
+                        strokeWidth={1.5}
+                        aria-hidden="true"
+                      />
+                      Log out
                     </DropdownMenuItem>
                   </DropdownMenuGroup>
                 </DropdownMenuContent>
@@ -259,6 +250,17 @@ export function DashboardSidebar({
               >
                 <PasswordForm onSuccess={() => setIsPasswordOpen(false)} />
               </AppDialog>
+              <ConfirmDialog
+                open={isLogoutOpen}
+                onOpenChange={setIsLogoutOpen}
+                loading={isLoggingOut}
+                onConfirm={handleLogout}
+                title="Log out?"
+                description="You'll need to sign in again to access your study sets."
+                icon={LogOut}
+                confirmLabel="Log out"
+                loadingLabel="Logging out..."
+              />
             </>
           )
         )}

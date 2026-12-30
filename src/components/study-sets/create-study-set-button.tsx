@@ -1,4 +1,6 @@
-import { ReactElement } from "react";
+"use client";
+
+import { ReactElement, useState } from "react";
 
 import { cn } from "cn";
 import { FolderPlus, Plus } from "lucide-react";
@@ -14,11 +16,14 @@ export function CreateStudySetButton({
   trigger?: ReactElement;
   className?: string;
 }) {
+  const [dialogOpen, setDialogOpen] = useState(false);
   return (
     <AppDialog
       title="Create study set"
       description="Add a title and subject to organize your study material."
       icon={FolderPlus}
+      open={dialogOpen}
+      onOpenChange={setDialogOpen}
       trigger={
         trigger ?? (
           <Button
@@ -38,7 +43,7 @@ export function CreateStudySetButton({
         )
       }
     >
-      <StudySetForm />
+      <StudySetForm onSuccess={() => setDialogOpen(false)} />
     </AppDialog>
   );
 }

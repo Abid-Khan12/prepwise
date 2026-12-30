@@ -1,9 +1,13 @@
 import { z } from "zod";
 
 import { createStudySetSchema } from "@/schema/study-set/create";
+import { getStudySetsSchema } from "@/schema/study-set/get";
 import { withErrorHandling } from "@/server/lib/api-handler";
 import { requireSession } from "@/server/lib/session";
-import { createStudySet } from "@/server/services/study-set.service";
+import {
+  createStudySet,
+  getStudySets,
+} from "@/server/services/study-set.service";
 
 export const POST = withErrorHandling(async (request: Request) => {
   const { user } = await requireSession();
@@ -36,4 +40,28 @@ export const POST = withErrorHandling(async (request: Request) => {
     },
     { status: 201 },
   );
+});
+
+export const GET = withErrorHandling(async (request: Request) => {
+  const { user } = await requireSession();
+  const { searchParams } = new URL(request.url);
+  const validation = getStudySetsSchema.safeParse(
+    Object.fromEntries(searchParams),
+  );
+
+  if (!validation.success) {
+    return Response.json(
+      {
+        message: "Invalid study set filters",
+        errors: z.flattenError(validation.error),
+      },
+      { status: 400 },
+    );
+  }
+
+  const result = await getStudySets(user.id, validation.data);
+
+  return Response.json(result, {
+    headers: { "Cache-Control": "private, no-store" },
+  });
 });

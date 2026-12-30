@@ -24,7 +24,7 @@ import { useMediaQuery } from "@/hooks/use-media-query";
 import { cn } from "@/lib/utils";
 
 type AppDialogProps = {
-  title: string;
+  title?: string;
   description?: string;
   icon?: LucideIcon;
   trigger?: ReactElement;
@@ -32,6 +32,7 @@ type AppDialogProps = {
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   className?: string;
+  hideHeader?: boolean;
 };
 
 export function AppDialog({
@@ -43,6 +44,7 @@ export function AppDialog({
   open,
   onOpenChange,
   className,
+  hideHeader,
 }: AppDialogProps) {
   const isDesktop = useMediaQuery("(min-width: 640px)");
   const contentRef = useRef<HTMLDivElement>(null);
@@ -90,7 +92,7 @@ export function AppDialog({
           ref={contentRef}
           className={cn("sm:max-w-md", className)}
         >
-          <DialogHeader>
+          <DialogHeader className={cn(hideHeader && "sr-only")}>
             <DialogTitle className="flex items-center gap-2">
               {heading}
             </DialogTitle>
@@ -109,8 +111,8 @@ export function AppDialog({
       {trigger && <DrawerTrigger render={trigger} />}
 
       <DrawerContent>
-        <div ref={contentRef} className="flex min-h-0 flex-1 flex-col">
-          <DrawerHeader>
+        <div ref={contentRef} className="flex flex-1 flex-col">
+          <DrawerHeader className={cn(hideHeader && "sr-only")}>
             <DrawerTitle className="flex items-center justify-center gap-2">
               {heading}
             </DrawerTitle>
@@ -119,7 +121,7 @@ export function AppDialog({
             )}
           </DrawerHeader>
 
-          <div className="flex-1 overflow-y-auto p-4">{children}</div>
+          <div className="size-full flex-1 overflow-y-auto p-4">{children}</div>
         </div>
       </DrawerContent>
     </Drawer>
