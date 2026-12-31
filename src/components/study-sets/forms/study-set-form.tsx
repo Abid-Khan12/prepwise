@@ -9,14 +9,13 @@ import { toast } from "sonner";
 import { TextField } from "@/components/form/TextField";
 import { Button } from "@/components/ui/button";
 import { DialogClose } from "@/components/ui/dialog";
-import { DrawerClose } from "@/components/ui/drawer";
 import { FieldGroup } from "@/components/ui/field";
 import { api } from "@/lib/axios-client";
 import {
   type CreateStudySetInput,
   createStudySetSchema,
 } from "@/schema/study-set/create";
-import { StudySet } from "@/types/types";
+import type { StudySet } from "@/types/types";
 
 const defaultValues: CreateStudySetInput = {
   title: "",
@@ -117,18 +116,7 @@ export function StudySetForm({ onSuccess }: { onSuccess: () => void }) {
           >
             Cancel
           </DialogClose>
-          <DrawerClose
-            data-close
-            render={
-              <Button
-                disabled={isSubmitting}
-                variant="outline"
-                className={"sm:hidden"}
-              />
-            }
-          >
-            Cancel
-          </DrawerClose>
+
           <Button
             type="submit"
             disabled={isSubmitting}

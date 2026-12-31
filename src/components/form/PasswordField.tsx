@@ -1,13 +1,14 @@
 "use client";
 
-import { ComponentProps, useState } from "react";
+import type { ComponentProps} from "react";
+import { useState } from "react";
 
 import { Eye, EyeOff } from "lucide-react";
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { FieldProperties } from "@/types/types";
+import type { FieldProperties } from "@/types/types";
 
 type PasswordFieldProperties = FieldProperties &
   Omit<ComponentProps<"input">, "type" | "autoComplete"> & {

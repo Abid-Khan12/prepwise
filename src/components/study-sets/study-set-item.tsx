@@ -5,6 +5,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { ArrowRight, MoreHorizontal, Pencil, Trash2 } from "lucide-react";
 import { toast } from "sonner";
 
+import { AppDialog } from "@/components/shared/app-dialog";
 import { ConfirmDialog } from "@/components/shared/confirm-dialog";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -20,6 +21,8 @@ import type { StudySetListItem } from "@/hooks/use-study-sets";
 import { api } from "@/lib/axios-client";
 import { cn } from "@/lib/utils";
 
+import { StudySetUpdateForm } from "./forms/study-set-update-form";
+
 type StudySetItemProps = {
   studySet: StudySetListItem;
   isList: boolean;
@@ -28,6 +31,7 @@ type StudySetItemProps = {
 export function StudySetItem({ studySet, isList }: StudySetItemProps) {
   const queryClient = useQueryClient();
   const [openDialog, setOpenDialog] = useState(false);
+  const [openEditDialog, setOpenEditDialog] = useState(false);
   const { id, title, subject, courseCode, pdfCount, mastery, updatedAt } =
     studySet;
   const { isPending, mutate } = useMutation({
@@ -94,7 +98,10 @@ export function StudySetItem({ studySet, isList }: StudySetItemProps) {
             <ArrowRight aria-hidden="true" />
             Open workspace
           </DropdownMenuItem>
-          <DropdownMenuItem>
+          <DropdownMenuItem
+            closeOnClick={false}
+            onClick={() => setOpenEditDialog(!openEditDialog)}
+          >
             <Pencil aria-hidden="true" />
             Rename
           </DropdownMenuItem>
@@ -128,6 +135,18 @@ export function StudySetItem({ studySet, isList }: StudySetItemProps) {
         onOpenChange={setOpenDialog}
         loading={isPending}
       />
+      <AppDialog
+        open={openEditDialog}
+        onOpenChange={setOpenEditDialog}
+        title="Edit study set"
+        description="Update the title, subject or course code."
+        icon={Pencil}
+      >
+        <StudySetUpdateForm
+          studySet={studySet}
+          onSuccess={() => setOpenEditDialog(false)}
+        />
+      </AppDialog>
     </article>
   );
 }

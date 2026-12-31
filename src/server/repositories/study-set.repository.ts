@@ -4,6 +4,7 @@ import type { PipelineStage } from "mongoose";
 
 import type { CreateStudySetInput } from "@/schema/study-set/create";
 import type { GetStudySetsInput } from "@/schema/study-set/get";
+import type { UpdateStudySetInput } from "@/schema/study-set/update";
 import { StudySetModel } from "@/server/models/study-set.model";
 
 const SORT_STAGES: Record<GetStudySetsInput["sort"], Record<string, -1>> = {
@@ -68,6 +69,20 @@ export async function getStudySets(
 
 export async function deleteStudySet(userId: string, studySetId: string) {
   return StudySetModel.findOneAndDelete({ _id: studySetId, userId })
+    .lean()
+    .exec();
+}
+
+export async function updateStudySet(
+  userId: string,
+  studySetId: string,
+  data: UpdateStudySetInput,
+) {
+  return StudySetModel.findOneAndUpdate(
+    { _id: studySetId, userId },
+    { $set: data },
+    { returnDocument: "after", runValidators: true },
+  )
     .lean()
     .exec();
 }

@@ -1,11 +1,11 @@
 "use client";
 
-import { ComponentProps, ReactNode } from "react";
+import type { ComponentProps, ReactNode } from "react";
 
 import { Field, FieldError, FieldLabel } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
 import { cn } from "@/lib/utils";
-import { FieldProperties } from "@/types/types";
+import type { FieldProperties } from "@/types/types";
 
 type InputFieldProperties = FieldProperties &
   Omit<ComponentProps<"input">, "type"> & { icon?: ReactNode };

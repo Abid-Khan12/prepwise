@@ -44,7 +44,12 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
               </TooltipProvider>
             </AppStoreProvider>
           </MotionProvider>
-          <Toaster richColors position="top-right" closeButton />
+          <Toaster
+            richColors
+            position="top-right"
+            closeButton
+            toastOptions={{ duration: 2000 }}
+          />
         </ThemeProvider>
       </body>
     </html>

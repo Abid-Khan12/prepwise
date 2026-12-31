@@ -1,12 +1,12 @@
 "use client";
 
-import { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
+import type { Checkbox as CheckboxPrimitive } from "@base-ui/react/checkbox";
 
 import { Checkbox } from "@/components/ui/checkbox";
 import { Field, FieldError } from "@/components/ui/field";
 import { Label } from "@/components/ui/label";
 import { cn } from "@/lib/utils";
-import { FieldProperties } from "@/types/types";
+import type { FieldProperties } from "@/types/types";
 
 type CheckboxFieldProperties = FieldProperties & CheckboxPrimitive.Root.Props;
 

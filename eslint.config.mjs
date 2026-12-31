@@ -56,6 +56,12 @@ const eslintConfig = defineConfig([
       ],
     },
   },
+  {
+    files: ["**/*.{ts,tsx}"],
+    rules: {
+      "@typescript-eslint/consistent-type-imports": "error",
+    },
+  },
   prettierConfig,
 
   globalIgnores([

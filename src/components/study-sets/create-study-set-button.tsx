@@ -1,6 +1,7 @@
 "use client";
 
-import { ReactElement, useState } from "react";
+import type { ReactElement} from "react";
+import { useState } from "react";
 
 import { cn } from "cn";
 import { FolderPlus, Plus } from "lucide-react";

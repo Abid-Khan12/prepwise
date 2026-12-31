@@ -9,7 +9,8 @@ import { TextField } from "@/components/form/TextField";
 import { Button } from "@/components/ui/button";
 import { FieldGroup } from "@/components/ui/field";
 import { authClient } from "@/lib/auth-client";
-import { AvatarStyleName, getAvatarUrl } from "@/lib/avatar-options";
+import type { AvatarStyleName} from "@/lib/avatar-options";
+import { getAvatarUrl } from "@/lib/avatar-options";
 import { profileFormSchema } from "@/schema/auth/account";
 
 type ProfileFormProps = {

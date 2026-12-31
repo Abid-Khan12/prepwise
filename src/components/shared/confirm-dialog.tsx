@@ -1,6 +1,7 @@
 "use client";
 
-import { Loader, LucideIcon, Trash2 } from "lucide-react";
+import type { LucideIcon} from "lucide-react";
+import { Loader, Trash2 } from "lucide-react";
 
 import { AppDialog } from "@/components/shared/app-dialog";
 import { Button } from "@/components/ui/button";

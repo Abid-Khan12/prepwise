@@ -4,10 +4,7 @@ import { createStudySetSchema } from "@/schema/study-set/create";
 import { getStudySetsSchema } from "@/schema/study-set/get";
 import { withErrorHandling } from "@/server/lib/api-handler";
 import { requireSession } from "@/server/lib/session";
-import {
-  createStudySet,
-  getStudySets,
-} from "@/server/services/study-set.service";
+import * as studySetServices from "@/server/services/study-set.service";
 
 export const POST = withErrorHandling(async (request: Request) => {
   const { user } = await requireSession();
@@ -25,7 +22,10 @@ export const POST = withErrorHandling(async (request: Request) => {
     );
   }
 
-  const studySet = await createStudySet(user.id, validation.data);
+  const studySet = await studySetServices.createStudySet(
+    user.id,
+    validation.data,
+  );
 
   return Response.json(
     {
@@ -59,7 +59,7 @@ export const GET = withErrorHandling(async (request: Request) => {
     );
   }
 
-  const result = await getStudySets(user.id, validation.data);
+  const result = await studySetServices.getStudySets(user.id, validation.data);
 
   return Response.json(result, {
     headers: { "Cache-Control": "private, no-store" },

@@ -14,7 +14,7 @@ import {
   getAvatarUrl,
   isAvatarStyleName,
 } from "@/lib/avatar-options";
-import { FieldProperties } from "@/types/types";
+import type { FieldProperties } from "@/types/types";
 
 type AvatarGalleryProps = Omit<
   FieldProperties,
